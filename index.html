@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roomi</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="home-page" id="homePage" aria-label="Roomi home">
+      <nav class="home-nav" aria-label="Roomi home navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M24 10v28" />
+              <path d="M10 24h28" />
+              <path d="M15 15h18v18H15z" />
+            </svg>
+          </div>
+          <div>
+            <p>Roomi</p>
+            <span>Shared living, finally organized</span>
+          </div>
+        </div>
+        <button class="home-link" type="button" data-enter-app>Open app</button>
+      </nav>
+
+      <header class="home-hero">
+        <div class="home-copy">
+          <p class="eyebrow">For roommates, students, and small groups</p>
+          <h1>Roomi keeps the little shared-life stuff from becoming a big mess.</h1>
+          <p>
+            Create a room or group, split expenses, track chores, and log study sessions in one clean place.
+            It is built for apartments, dorms, trips, projects, and friend groups that need less confusion.
+          </p>
+          <div class="home-actions">
+            <button class="primary-action" type="button" data-enter-app>Start organizing</button>
+            <button class="secondary-action" type="button" data-enter-app>Open dashboard</button>
+          </div>
+        </div>
+
+        <div class="home-preview" aria-label="Roomi dashboard preview">
+          <div class="preview-top">
+            <span>Your room</span>
+            <strong>Ready to organize</strong>
+          </div>
+          <div class="preview-grid">
+            <div>
+              <small>Shared expenses</small>
+              <strong>Add bills, groceries, or trip costs</strong>
+            </div>
+            <div>
+              <small>Study focus</small>
+              <strong>Log sessions with your group</strong>
+            </div>
+            <div>
+              <small>Tasks</small>
+              <strong>Assign chores and responsibilities</strong>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="home-benefits" aria-label="Roomi benefits">
+        <article>
+          <strong>Split money</strong>
+          <span>Know who paid, who owes, and the simplest next settle-up.</span>
+        </article>
+        <article>
+          <strong>Assign tasks</strong>
+          <span>Keep shared chores, supplies, and group responsibilities visible.</span>
+        </article>
+        <article>
+          <strong>Stay accountable</strong>
+          <span>Log study sessions with buddies and see focus progress at a glance.</span>
+        </article>
+      </section>
+    </section>
+
+    <div class="app-shell hidden" id="appShell">
+      <aside class="sidebar" aria-label="Roomi navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M24 10v28" />
+              <path d="M10 24h28" />
+              <path d="M15 15h18v18H15z" />
+            </svg>
+          </div>
+          <div>
+            <p>Roomi</p>
+            <span>Groups, money, study, chores</span>
+          </div>
+        </div>
+
+        <form class="quick-create" id="groupForm">
+          <label for="groupName">New group</label>
+          <div class="inline-control">
+            <input id="groupName" name="groupName" type="text" placeholder="My apartment" autocomplete="off" />
+            <button class="icon-button" type="submit" aria-label="Create group" title="Create group">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <nav class="group-list" id="groupList" aria-label="Temporary groups"></nav>
+
+        <section class="member-box" aria-label="Group members">
+          <div>
+            <p class="eyebrow">Members</p>
+            <div class="member-list" id="memberList"></div>
+          </div>
+          <form class="quick-create" id="memberForm">
+            <label for="memberName">Add member</label>
+            <div class="inline-control">
+              <input id="memberName" name="memberName" type="text" placeholder="Roommate name" autocomplete="off" />
+              <button class="icon-button" type="submit" aria-label="Add member" title="Add member">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Today</p>
+            <h1 id="activeGroupTitle">Roommate life, less scattered</h1>
+          </div>
+          <div class="status-strip" aria-label="Group health">
+            <div>
+              <span id="openBalance">$0</span>
+              <small>open balance</small>
+            </div>
+            <div>
+              <span id="studyHours">0h</span>
+              <small>study logged</small>
+            </div>
+            <div>
+              <span id="doneTasks">0/0</span>
+              <small>tasks done</small>
+            </div>
+          </div>
+        </header>
+
+        <section class="onboarding-panel" id="onboardingPanel" aria-label="How to use Roomi">
+          <div>
+            <p class="eyebrow">How to use Roomi</p>
+            <h2>Start with one room or group, then add what you share.</h2>
+          </div>
+          <div class="onboarding-steps">
+            <article>
+              <strong>1. Create a group</strong>
+              <span>Use the New group box on the left for your apartment, dorm, trip, project, or club.</span>
+            </article>
+            <article>
+              <strong>2. Add your people</strong>
+              <span>Add roommates or group members from the sidebar so expenses and tasks have real owners.</span>
+            </article>
+            <article>
+              <strong>3. Track the shared stuff</strong>
+              <span>Add expenses, study sessions, and tasks from the dashboard tabs, then check the brief.</span>
+            </article>
+            <article>
+              <strong>4. Keep it updated</strong>
+              <span>Roomi summarizes balances, focus progress, and open tasks so everyone knows what is next.</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="overview-grid" aria-label="Current group overview">
+          <article class="feature-panel money-panel">
+            <div class="panel-copy">
+              <p class="eyebrow">Shared expenses</p>
+              <h2>Split what the group buys, then settle without the awkward math.</h2>
+            </div>
+            <div class="balance-card">
+              <span>Next settle-up</span>
+              <strong id="settleText">All square</strong>
+              <small id="settleSubtext">Add an expense to calculate balances.</small>
+            </div>
+          </article>
+
+          <article class="feature-panel study-panel">
+            <div class="panel-copy">
+              <p class="eyebrow">Study streaks</p>
+              <h2>Plan focused blocks with the same people you already coordinate with.</h2>
+            </div>
+            <div class="meter" aria-label="Weekly focus meter">
+              <div class="meter-ring"><span id="focusScore">0%</span></div>
+              <small>weekly focus goal</small>
+            </div>
+          </article>
+        </section>
+
+        <section class="control-bar" aria-label="View selector">
+          <button class="tab-button is-active" type="button" data-view="expenses">Expenses</button>
+          <button class="tab-button" type="button" data-view="study">Study</button>
+          <button class="tab-button" type="button" data-view="tasks">Tasks</button>
+        </section>
+
+        <section class="content-grid">
+          <div class="work-panel" id="expensesView">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Expense log</p>
+                <h2>Add a receipt-level split</h2>
+              </div>
+            </div>
+            <form class="entry-form" id="expenseForm">
+              <label>
+                Item
+                <input name="title" type="text" placeholder="Groceries" required />
+              </label>
+              <label>
+                Amount
+                <input name="amount" type="number" min="1" step="0.01" placeholder="42.50" required />
+              </label>
+              <label>
+                Paid by
+                <select name="payer" id="payerSelect"></select>
+              </label>
+              <button type="submit">Add expense</button>
+            </form>
+            <div class="list-stack" id="expenseList"></div>
+          </div>
+
+          <div class="work-panel hidden" id="studyView">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Focus log</p>
+                <h2>Keep the streak visible</h2>
+              </div>
+            </div>
+            <form class="entry-form" id="studyForm">
+              <label>
+                Session
+                <input name="title" type="text" placeholder="Chem review" required />
+              </label>
+              <label>
+                Minutes
+                <input name="minutes" type="number" min="15" step="15" placeholder="60" required />
+              </label>
+              <label>
+                Buddy
+                <select name="buddy" id="buddySelect"></select>
+              </label>
+              <button type="submit">Log session</button>
+            </form>
+            <div class="list-stack" id="studyList"></div>
+          </div>
+
+          <div class="work-panel hidden" id="tasksView">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Shared tasks</p>
+                <h2>For chores, supplies, trips, and club work</h2>
+              </div>
+            </div>
+            <form class="entry-form" id="taskForm">
+              <label>
+                Task
+                <input name="title" type="text" placeholder="Reserve study room" required />
+              </label>
+              <label>
+                Owner
+                <select name="owner" id="ownerSelect"></select>
+              </label>
+              <button type="submit">Add task</button>
+            </form>
+            <div class="list-stack" id="taskList"></div>
+          </div>
+
+          <aside class="insight-panel">
+            <div>
+              <p class="eyebrow">Loop brief</p>
+              <h2 id="briefTitle">What needs attention</h2>
+            </div>
+            <div class="brief-list" id="briefList"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
