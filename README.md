@@ -20,6 +20,7 @@ Open `https://jitbot1.github.io/Roomi.app/` in a browser, or run a local static 
 python3 -m http.server 4173
 ```
 
-Then visit ```sh
-http://localhost:4173](https://jitbot1.github.io/Roomi.app/`
+Then visit 
+```sh
+https://jitbot1.github.io/Roomi.app/
 ```
