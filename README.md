@@ -14,7 +14,7 @@ Roomi is a prototype app for college groups and roommates that blends temporary 
 
 ## Open it
 
-Open `[index.html](https://jitbot1.github.io/Roomi.app/)` in a browser, or run a local static server from this folder:
+Open `https://jitbot1.github.io/Roomi.app/` in a browser, or run a local static server from this folder:
 
 ```sh
 python3 -m http.server 4173
